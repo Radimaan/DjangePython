@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        /* Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f6f8;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background-color: #1A1A80; /* Navy Blue */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #3333cc;
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Top Navbar */
+        .topnav {
+            width: 100%;
+            background-color: #87CEEB; /* Sky Blue */
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .topnav h1 {
+            color: #1A1A80; 
+        }
+
+        .topnav button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #1A1A80; /* Navy Blue */
+            color: white;
+            cursor: pointer;
+        }
+
+        .topnav button:hover {
+            background-color: #3333cc;
+        }
+
+        /* Dashboard cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #1A1A80;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Button inside card */
+        .card button {
+            margin-top: 15px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #1A1A80;
+            color: white;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background-color: #3333cc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>My Dashboard</h2>
+        <a href="#">Home</a>
+        <a href="#">Profile</a>
+        <a href="#">Reports</a>
+        <a href="#">Settings</a>
+        <a href="#">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Top Navbar -->
+        <div class="topnav">
+            <h1>Dashboard</h1>
+            <button onclick="alert('Profile clicked!')">Profile</button>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>Students</h3>
+                <p id="students-count">120</p>
+                <button onclick="increaseCount('students-count')">Add Student</button>
+            </div>
+            <div class="card">
+                <h3>Teachers</h3>
+                <p id="teachers-count">15</p>
+                <button onclick="increaseCount('teachers-count')">Add Teacher</button>
+            </div>
+            <div class="card">
+                <h3>Courses</h3>
+                <p id="courses-count">8</p>
+                <button onclick="increaseCount('courses-count')">Add Course</button>
+            </div>
+            <div class="card">
+                <h3>Revenue</h3>
+                <p id="revenue-count">$5000</p>
+                <button onclick="increaseRevenue()">Add $500</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS Functions
+        function increaseCount(id) {
+            let el = document.getElementById(id);
+            let count = parseInt(el.innerText);
+            el.innerText = count + 1;
+        }
+
+        function increaseRevenue() {
+            let el = document.getElementById('revenue-count');
+            let current = parseInt(el.innerText.replace('$',''));
+            el.innerText = '$' + (current + 500);
+        }
+    </script>
+
+</body>
+</html>
