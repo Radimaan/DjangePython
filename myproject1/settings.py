@@ -121,3 +121,7 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# 🔐 Authentication redirects
+LOGIN_URL = 'login'                # Halka user aan login gelin lagu celinayo
+LOGIN_REDIRECT_URL = 'Register'    # Halka user la login geliyay lagu geeyo
+LOGOUT_REDIRECT_URL = 'login'      # Halka lagu celinayo marka uu logout sameeyo
