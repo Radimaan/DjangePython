@@ -3,6 +3,8 @@ from . import views
 
 urlpatterns = [
     path('', views.home, name='home'),
-    path('dashboard/', views.dashboard_view, name='dashboard'),
-    path('Register/', views.register_view, name='Register'),
+    path('Register/', views.register_view, name="Register"),
+    path('dashboard/', views.dashboard_view, name="dashboard"),
+    path('logout/', views.logout_view, name='logout'),
+
 ]

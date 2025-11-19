@@ -1,9 +1,18 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User  # ✅ isticmaal model-ka saxda ah
+from django.contrib.auth.models import User
+from .models import Registraton   # ← adiga ayaad dhigtay modelkaaga
+from django.contrib.auth import logout
+from django.shortcuts import redirect
 
-# ----------- LOGIN VIEW -----------
+
+def logout_view(request):
+    logout(request)  # Tani waxay tirtirtaa session-ka user-ka
+    return redirect('/')  # Kadibna browser-ka dib ugu celin login page
+
+
+# ----------- LOGIN VIEW (Only view that's public) -----------
 def home(request):
     if request.method == "POST":
         username = request.POST.get("username")
@@ -19,12 +28,13 @@ def home(request):
     return render(request, "myapp/login.html")
 
 
-# ----------- REGISTER VIEW -----------
+# ----------- REGISTER VIEW (Protected) -----------
 @login_required(login_url='login')
 def register_view(request):
     alert_message = None
     alert_type = None
-    show = User.objects.all()
+
+    show = Registraton.objects.all()
 
     if request.method == "POST":
         username = request.POST.get("username")
@@ -35,15 +45,21 @@ def register_view(request):
         if password != confirm:
             alert_message = "Passwords do not match!"
             alert_type = "error"
-        elif User.objects.filter(email=email).exists():
+
+        elif Registraton.objects.filter(email=email).exists():
             alert_message = "Email already exists!"
             alert_type = "error"
-        elif User.objects.filter(username=username).exists():
+
+        elif Registraton.objects.filter(username=username).exists():
             alert_message = "Username already taken!"
             alert_type = "error"
+
         else:
-            # ✅ Save user using Django's built-in method
-            User.objects.create_user(username=username, email=email, password=password)
+            Registraton.objects.create(
+                username=username,
+                email=email,
+                password=password
+            )
             alert_message = "Registration successful!"
             alert_type = "success"
 
@@ -54,7 +70,7 @@ def register_view(request):
     })
 
 
-# ----------- DASHBOARD VIEW -----------
+# ----------- DASHBOARD (Protected) -----------
 @login_required(login_url='login')
 def dashboard_view(request):
     return render(request, "myapp/dashboard.html")

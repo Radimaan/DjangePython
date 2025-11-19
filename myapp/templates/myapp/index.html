@@ -3,166 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Register Form with Colored Alert</title>
+<title>Register & User List</title>
 <style>
     body {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         min-height: 100vh;
         background: linear-gradient(135deg, #05250d, #6363fc);
         font-family: Arial, sans-serif;
         margin: 0;
-        padding: 0;
+        padding: 20px;
     }
 
+    /* Buttons */
+    .btn {
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        background: #1A1A80;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+    .btn:hover { background: #6363fc; }
+
+    /* Register Form */
     .register-form {
+        display: none; /* initially hidden */
         background: white;
-        padding: 40px;
+        padding: 30px;
         border-radius: 15px;
         width: 350px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        animation: slideIn 1s ease forwards;
-        position: relative;
         margin-bottom: 40px;
     }
-
-    @keyframes slideIn {
-        0% { opacity: 0; transform: translateY(-50px);}
-        100% { opacity: 1; transform: translateY(0);}
+    .register-form h2 { text-align: center; color: #1A1A80; }
+    .input-container { position: relative; margin-bottom: 15px; }
+    .input-container input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
     }
-
-    .register-form h2 { 
-        text-align: center; 
-        margin-bottom: 25px; 
-        color: #1A1A80; 
-    }
-
-    .register-form .input-container { position: relative; }
-
-    .register-form .input-container input {
-        width: 100%; 
-        padding: 12px 15px; 
-        margin: 10px 0;
-        border: 1px solid #ccc; 
-        border-radius: 8px; 
+    .input-container label {
+        position: absolute; left: 12px; top: 12px;
+        color: #999; pointer-events: none;
         transition: 0.3s;
     }
-
-    .register-form .input-container input:focus {
-        border-color: #87CEEB; 
-        box-shadow: 0 0 8px #87CEEB; 
-        outline: none;
-    }
-
-    .register-form .input-container label {
-        position: absolute; 
-        left: 15px; 
-        top: 12px;
-        color: #999; 
-        pointer-events: none; 
-        transition: 0.3s;
-    }
-
-    .register-form .input-container input:focus + label,
-    .register-form .input-container input:not(:placeholder-shown) + label {
-        top: -10px; 
-        left: 10px; 
-        font-size: 12px; 
-        color: #1A1A80;
-        background: white; 
-        padding: 0 5px;
+    .input-container input:focus + label,
+    .input-container input:not(:placeholder-shown) + label {
+        top: -10px; font-size: 12px; color: #1A1A80; background: white; padding: 0 5px;
     }
 
     .register-form button {
-        width: 100%; 
-        padding: 12px; 
-        border: none; 
+        width: 100%;
+        padding: 12px;
+        border: none;
         border-radius: 8px;
         background: linear-gradient(135deg, #05250d, #6363fc);
-        color: white; 
-        font-size: 16px; 
-        cursor: pointer; 
+        color: white;
+        cursor: pointer;
         transition: 0.3s;
     }
+    .register-form button:hover { background: linear-gradient(135deg, #fc9663, #05250d); }
 
-    .register-form button:hover {
-        background: linear-gradient(135deg, #fc9663, #05250d);
-    }
-
+    /* Alert */
     .alert {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 15px 20px;
-        border-radius: 8px;
-        color: white;
-        font-weight: bold;
+        position: fixed; top: 20px; right: 20px; padding: 15px 20px;
+        border-radius: 8px; color: white; font-weight: bold;
         box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        opacity: 0;
-        transform: translateX(100%);
-        transition: all 0.5s ease;
-        z-index: 1000;
+        opacity: 0; transform: translateX(100%);
+        transition: all 0.5s ease; z-index: 1000;
     }
-
     .alert.show { opacity: 1; transform: translateX(0); }
     .alert.success { background-color: #4CAF50; }
     .alert.error { background-color: #f44336; }
 
+    /* Table */
     table {
-        border-collapse: collapse;
-        width: 80%;
-        background: white;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border-collapse: collapse; width: 80%; background: white; border-radius: 10px;
+        overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        margin-bottom: 40px;
     }
-
-    th, td {
-        padding: 15px;
-        text-align: left;
-    }
-
-    th {
-        background-color: #1A1A80;
-        color: white;
-    }
-    .button_vew{
-        background: #8e8c8c;
-        padding: 5px 15px;
-        margin: 2px;
-        border-radius: 20px;
-        border: none;
-    }
-    .button_Edit{
-        background: #7eb7f3;
-        padding: 5px 15px;
-        margin: 2px;
-        border-radius: 20px;
-        border: none;
-    }
-    .button_delete{
-        background: #fd421c;
-        padding: 5px 15px;
-        margin: 2px;
-        border-radius: 20px;
-        border: none;
-    }
-    .button_vew{
-        background: #8e8c8c;
-        padding: 5px 15px;
-        margin: 2px;
-        border-radius: 20px;
-        border: none;
-    }
-
+    th, td { padding: 15px; text-align: left; }
+    th { background-color: #1A1A80; color: white; }
     tr:nth-child(even) { background-color: #f2f2f2; }
 
+    .button_view, .button_Edit, .button_delete {
+        padding: 5px 15px; margin: 2px; border-radius: 20px; border: none; cursor: pointer;
+    }
+    .button_view { background: #8e8c8c; color: white; }
+    .button_Edit { background: #7eb7f3; color: white; }
+    .button_delete { background: #fd421c; color: white; }
+    .two{
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
 </style>
 </head>
 <body>
+<div class="two">
+    
+{% if user.is_authenticated %}
+    <a href="{% url 'logout' %}" class="btn" style="float:right;margin-right:50px;">Logout</a>
+{% endif %}
 
+<!-- Button to create new user -->
+<button id="createBtn" class="btn">Create New</button>
+
+</div>
+<!-- Register Form -->
 <form class="register-form" method="POST">
     {% csrf_token %}
     <h2>Register</h2>
@@ -188,18 +144,17 @@
 </form>
 
 {% if alert_message %}
-<div class="alert show {{ alert_type }}">
-    {{ alert_message }}
-</div>
+<div class="alert show {{ alert_type }}">{{ alert_message }}</div>
 {% endif %}
 
+<!-- User list -->
 {% if show %}
 <table>
     <thead>
         <tr>
             <th>Username</th>
             <th>Email</th>
-            <th>actions</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -207,16 +162,28 @@
         <tr>
             <td>{{ d.username }}</td>
             <td>{{ d.email }}</td>
-             <td>
-                <button class="button_vew">Vew</button>
+            <td>
+                <button class="button_view">View</button>
                 <button class="button_Edit">Edit</button>
                 <button class="button_delete">Delete</button>
-             </td>
+            </td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
 {% endif %}
+
+<script>
+    // Show register form when "Create New" is clicked
+    const createBtn = document.getElementById('createBtn');
+    const registerForm = document.querySelector('.register-form');
+
+    createBtn.addEventListener('click', () => {
+        registerForm.style.display = 'block';
+        createBtn.style.display = 'none';
+        registerForm.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
 
 </body>
 </html>
